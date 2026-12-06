@@ -1,0 +1,72 @@
+Scenario: Neighborhood Bike-Share System
+
+Build a small relational schema for a neighborhood bike-share system with stations, bikes, and rentals. You will practice CREATE TABLE with column and table-level constraints (PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, NOT NULL, DEFAULT), ALTER TABLE, INSERT, and SELECT.
+Step 1: Create the Tables (CREATE TABLE)
+
+Create three tables in dependency order (stations first, then bikes, then rentals):
+
+    stations
+
+        station_id: integer primary key.
+
+        station_name: required text, must be unique across all stations.
+
+        neighborhood: required text.
+
+        dock_capacity: integer, must be greater than 0.
+
+    bikes
+
+        bike_id: integer primary key.
+
+        bike_code: required text, unique across all bikes (for example, BK-101).
+
+        bike_type: required text, must be one of 'standard', 'electric', or 'cargo'.
+
+        status: text, default 'available', must be one of 'available', 'rented', or 'maintenance'.
+
+        current_station_id: integer foreign key referencing stations(station_id).
+
+    rentals
+
+        rental_id: integer primary key.
+
+        bike_id: required integer foreign key referencing bikes(bike_id).
+
+        start_station_id: required integer foreign key referencing stations(station_id).
+
+        rider_email: required text.
+
+        started_at: required timestamp or date value.
+
+        fare_amount: numeric/decimal value, must be 0 or greater.
+
+        Include a table-level constraint (such as a named CHECK or UNIQUE constraint) on at least one table.
+
+Step 2: Modify the Schema (ALTER TABLE)
+
+Run ALTER TABLE statements to evolve the design:
+
+    Add a last_serviced_date date column to bikes.
+
+    Add a rider_name text column to rentals.
+
+    Modify a column or add a constraint (for example, add a CHECK constraint ensuring station_name is not blank, or rename/drop a test column).
+
+Step 3: Populate Data (INSERT)
+
+    Insert 3 stations, 6 bikes across different types and statuses, and 5 rental rows.
+
+    Test at least 2 invalid INSERT statements on purpose (such as violating a CHECK constraint, inserting a duplicate UNIQUE code, or referencing a non-existent station_id) and verify that the database rejects them.
+
+Step 4: Query the Data (SELECT)
+
+Write simple SELECT queries to inspect and filter your data:
+
+    List all columns from bikes.
+
+    Select only bike_code, bike_type, and status for 'electric' bikes.
+
+    Find rentals where fare_amount is greater than a chosen threshold, ordered from highest to lowest fare.
+
+    Filter using IN, BETWEEN, or LIKE (for example, bikes in specific statuses or rentals matching an email pattern).
